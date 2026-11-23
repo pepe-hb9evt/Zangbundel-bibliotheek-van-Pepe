@@ -3,7 +3,8 @@
 
 Every step of the release process is a menu item of its own. Each item runs at
 most one git command that changes something (add, commit, tag, push, pull);
-that command is shown first and runs only after the user confirms it.
+that command is shown first and runs only after the user confirms it. Calls of
+the tools under scripts/ (validate.py, release.py) are shown and confirmed too.
 Read-only git queries (status, fetch, rev-list, ls-remote, ...) run without a
 question, but are printed as well.
 
@@ -202,10 +203,20 @@ def git_change(args, what):
 
 
 def run_tool(script, *args):
-    """Run one of the library tools with the current Python. Returns its exit code."""
+    """Show a call of a tool under scripts/, ask, then run it with the current Python.
+
+    Returns the exit code, or None when the user cancels.
+    """
     cmd = [sys.executable, os.path.join('scripts', script)] + list(args)
-    teach('  %s: %s' % (tr('Aufruf', 'Call'), show_command(['python'] + cmd[1:])), wrap=False)
-    teach()
+    shown = ['python', 'scripts/%s' % script] + list(args)
+    say(tr('Dieses Skript wird jetzt ausgeführt:', 'This script will be run now:'))
+    say()
+    say('    %s' % show_command(shown), wrap=False)
+    say()
+    if not confirm(tr('Befehl ausführen?', 'Run the command?')):
+        say(tr('Abgebrochen – es wurde nichts ausgeführt.', 'Cancelled – nothing was run.'))
+        return None
+    say()
     result = subprocess.run(cmd, cwd=REPO_DIR)
     say()
     if result.returncode == 0:
@@ -285,9 +296,11 @@ def require_nothing_to_pull():
 
 
 def library_is_valid():
-    teach(tr('Prüfe die Bibliothek (validate.py --strict) ...',
-             'Validating the library (validate.py --strict) ...'))
-    return run_tool('validate.py', '--strict', '.') == 0
+    """True / False, or None when the user cancels the validation."""
+    teach(tr('Vor diesem Schritt wird die Bibliothek geprüft (validate.py --strict).',
+             'Before this step the library is validated (validate.py --strict).'))
+    code = run_tool('validate.py', '--strict', '.')
+    return None if code is None else code == 0
 
 
 def local_tags():
@@ -430,7 +443,10 @@ def item_commit():
         return
     code, out = git_query('diff', '--cached', '--stat')
     say(out, wrap=False)
-    if not library_is_valid():
+    valid = library_is_valid()
+    if valid is None:
+        return
+    if not valid:
         say(tr('Die Bibliothek hat Fehler oder Warnungen – es wird nicht committet.',
                'The library has errors or warnings – nothing is committed.'))
         return
@@ -475,7 +491,10 @@ def item_tag():
         say(tr('Der Tag %s existiert schon. Bitte einen neuen Namen wählen (nächste Nummer).',
                'The tag %s already exists. Please choose a new name (next sequence number).') % tag)
         return
-    if not library_is_valid():
+    valid = library_is_valid()
+    if valid is None:
+        return
+    if not valid:
         say(tr('Die Bibliothek hat Fehler oder Warnungen – es wird kein Tag gesetzt.',
                'The library has errors or warnings – no tag is set.'))
         return
@@ -665,19 +684,23 @@ def toggle_labels():
     return 'Erläuterungstexte (Tutorial) einblenden', 'Show explanations (tutorial)'
 
 
-# Menu entries: key, German label, English label, git command shown in brackets, function.
+# Menu entries: key, German label, English label, command shown in brackets (git or a tool
+# under scripts/), function.
 # The labels of item 1 are set by toggle_labels(); items without a pause return to the menu at once.
 MENU = [
     ('1', None, None, '', item_toggle_tutorial),
-    ('2', 'Bibliothek prüfen', 'Validate library', '', item_validate),
+    ('2', 'Bibliothek prüfen', 'Validate library', 'scripts/validate.py', item_validate),
     ('3', 'Status anzeigen (Vergleich mit GitHub)', 'Show status (comparison with GitHub)', '',
      item_status),
     ('4', 'Änderungen vormerken', 'Stage changes', 'git add', item_add),
     ('5', 'Commit erstellen', 'Create commit', 'git commit', item_commit),
     ('6', 'Tag setzen', 'Set tag', 'git tag', item_tag),
-    ('7', 'Test-Archiv bauen (ohne Tag)', 'Build test archive (no tag)', '', item_build_test),
-    ('8', 'Release-Archiv aus Tag bauen', 'Build release archive from tag', '', item_build_release),
-    ('9', 'Neuestes Archiv in dist/ prüfen', 'Verify newest archive in dist/', '', item_verify),
+    ('7', 'Test-Archiv bauen (ohne Tag)', 'Build test archive (no tag)', 'scripts/release.py build',
+     item_build_test),
+    ('8', 'Release-Archiv aus Tag bauen', 'Build release archive from tag',
+     'scripts/release.py build', item_build_release),
+    ('9', 'Neuestes Archiv in dist/ prüfen', 'Verify newest archive in dist/',
+     'scripts/release.py verify', item_verify),
     ('10', 'Commits zu GitHub pushen', 'Push commits to GitHub', 'git push origin main',
      item_push_main),
     ('11', 'Tag zu GitHub pushen (startet Release)', 'Push tag to GitHub (starts release)',
