@@ -10,6 +10,12 @@ Diese Bibliothek enthält **gemeinfreie deutschsprachige Lieder**. Sie folgt dem
 
 <br>
 
+## Herkunft Scripts
+
+Konzept und Aufbau dieser Bibliothek sowie die Werkzeuge `scripts/validate.py` und `scripts/release.py` stammen aus [pe1mew/Zangbundel-bibliotheek](https://github.com/pe1mew/Zangbundel-bibliotheek) von Remko PE1MEW ([github.com/pe1mew](https://github.com/pe1mew)). Darauf aufbauend habe ich die Idee der Menüs für den Release-Prozess entwickelt. Remko hat die Idee aufgenommen und mein Python-Menü in abgeänderter Form als `release-menu.py` in seinem Projekt veröffentlicht (eine Kopie davon liegt nun auch in diesem Repository). Dieses Zusammenspiel freut mich. 
+
+<br>
+
 ## Schnellstart
 
 **Bibliothek in der App hinzufügen:** In der App die URL des Release-Index angeben:
@@ -34,6 +40,24 @@ python scripts/validate.py --strict --info .
 
 <br>
 
+## Ordnerstruktur
+
+```
+zangbundel.json        Metadaten der Bibliothek
+LICENSE                Lizenz der Sammlung (CC0 1.0)
+releases.json          Release-Index
+songs/                 ein Lied pro .cho-Datei, Unterordner frei wählbar
+scripts/               Werkzeuge zum Prüfen und Veröffentlichen
+.github/workflows/     automatische Prüfung und Releases auf GitHub
+menu-with-tutorial-for-release-process.py, menu-for-release-process.bat, release-menu.py
+                       Menüs für Prüfen, Git-Schritte und Release
+README_deutsch_german.md, README.md, DOCUMENTATION_deutsch_german.md, DOCUMENTATION.md
+```
+
+Alle Dateien im Detail: [DOCUMENTATION_deutsch_german.md → Aufbau des Repositorys](DOCUMENTATION_deutsch_german.md#2-aufbau-des-repositorys).
+
+<br>
+
 ## Vollständige Dokumentation
 
 Alle Details – Aufbau, Liedformat, Urheberrecht, Releases und Veröffentlichung – stehen in [DOCUMENTATION_deutsch_german.md](DOCUMENTATION_deutsch_german.md).
@@ -42,7 +66,7 @@ Alle Details – Aufbau, Liedformat, Urheberrecht, Releases und Veröffentlichun
 
 ## Vibe-Coding-Deklaration
 
-Diese Software wurde mittels **Vibe Coding** erstellt: Die beiden Menüs (`menu-with-tutorial-for-release-process.py`, `menu-for-release-process.bat`) wurden von der KI Claude (Anthropic) geschrieben. Die Werkzeuge unter `scripts/` stammen von Remko Welling, PE1MEW. Als Autor habe ich die Anforderungen und die beabsichtigte Funktionalität spezifiziert und in mehreren Etappen ergänzt; die KI hat den Code jeweils entsprechend geschrieben und angepasst. Auch die Projektdokumentation (README usw.) wurde KI-unterstützt verfasst. Die Liedtexte wurden KI-gestützt erfasst und sind gegen eine gemeinfreie Quelle zu prüfen.
+Die von mir erstellte Software (vgl. Kapitel [Herkunft Scripts](#herkunft-scripts)) wurde mittels **Vibe Coding** erstellt: Die beiden Menüs (`menu-with-tutorial-for-release-process.py`, `menu-for-release-process.bat`) wurden von der KI Claude (Anthropic) geschrieben. Die Werkzeuge unter `scripts/` und das Menü `release-menu.py` stammen von Remko PE1MEW. Als Autor habe ich die Anforderungen und die beabsichtigte Funktionalität spezifiziert und in mehreren Etappen ergänzt; die KI hat den Code jeweils entsprechend geschrieben und angepasst. Auch die Projektdokumentation (README usw.) wurde KI-unterstützt verfasst. Die Liedtexte wurden KI-gestützt erfasst und sind gegen eine gemeinfreie Quelle zu prüfen.
 
 Das Ergebnis habe ich bezüglich Funktionalität eingehend geprüft. Die Tests beschränkten sich auf das von aussen beobachtbare Verhalten (**Black-Box-Tests**).
 
@@ -54,11 +78,12 @@ Die Nutzung erfolgt auf eigenes Risiko (siehe auch die [Lizenz](LICENSE)). Wer d
 
 ## Lizenz
 
-Die Lieder sind gemeinfrei (Public Domain). Die Sammlung (Auswahl, Abschriften, Metadaten, Dokumentation) und die beiden Menüs im Hauptordner stehen unter [CC0 1.0](LICENSE). Die Werkzeuge unter `scripts/` stammen aus [pe1mew/Zangbundel-bibliotheek](https://github.com/pe1mew/Zangbundel-bibliotheek) von Remko Welling, PE1MEW, und stehen unter Apache 2.0 mit Commons Clause (siehe [scripts/LICENSE](scripts/LICENSE)).
+Die Lieder sind gemeinfrei (Public Domain). Die Sammlung (Auswahl, Abschriften, Metadaten, Dokumentation) und meine beiden Menüs im Hauptordner (`menu-with-tutorial-for-release-process.py`, `menu-for-release-process.bat`) stehen unter [CC0 1.0](LICENSE).
+
+Die Werkzeuge unter `scripts/` und das Menü `release-menu.py` (vgl. Kapitel [Herkunft Scripts](#herkunft-scripts)) stammen aus [pe1mew/Zangbundel-bibliotheek](https://github.com/pe1mew/Zangbundel-bibliotheek) von Remko PE1MEW und stehen unter Apache 2.0 mit Commons Clause (siehe [scripts/LICENSE](scripts/LICENSE)).
 
 <br>
 
 ## Autor
 
-Pepe HB9EVT, https://github.com/pepe-hb9evt
-mit Unterstützung durch die KI Claude von Anthropic (vgl. Kapitel [Vibe-Coding-Deklaration](#vibe-coding-deklaration))
+Pepe HB9EVT, https://github.com/pepe-hb9evt <br>mit Unterstützung durch die KI Claude von Anthropic (vgl. Kapitel [Vibe-Coding-Deklaration](#vibe-coding-deklaration))
