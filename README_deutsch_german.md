@@ -42,19 +42,23 @@ python scripts/validate.py --strict --info .
 
 ## Ordnerstruktur
 
-```
-zangbundel.json        Metadaten der Bibliothek
-LICENSE                Lizenz der Sammlung (CC0 1.0)
-releases.json          Release-Index
-songs/                 ein Lied pro .cho-Datei, Unterordner frei wählbar
-scripts/               Werkzeuge zum Prüfen und Veröffentlichen
-.github/workflows/     automatische Prüfung und Releases auf GitHub
-menu-with-tutorial-for-release-process.py, menu-for-release-process.bat, release-menu.py
-                       Menüs für Prüfen, Git-Schritte und Release
-README_deutsch_german.md, README.md, DOCUMENTATION_deutsch_german.md, DOCUMENTATION.md
-```
+| Ordner und Dateien                           | Erläuterung                                                                                           |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| -- README.md                                 | Kurzübersicht (englisch)                                                                              |
+| -- README_deutsch_german.md                  | Kurzübersicht (diese Datei)                                                                           |
+| -- DOCUMENTATION.md                          | vollständige Dokumentation (englisch)                                                                 |
+| -- DOCUMENTATION_deutsch_german.md           | vollständige Dokumentation                                                                            |
+| -- zangbundel.json                           | Metadaten der Bibliothek                                                                              |
+| -- LICENSE                                   | Lizenz der Liedersammlung (CC0 1.0)                                                                   |
+| -- releases.json                             | Release-Index                                                                                         |
+| -- menu-with-tutorial-for-release-process.py | Menü für Prüfung, Git-Schritte und Release                                                            |
+| -- menu-for-release-process.bat              | Menü für Prüfung, Git-Schritte und Release                                                            |
+| -- release-menu.py                           | Menü für Prüfung, Git-Schritte und Release                                                            |
+| -- **songs/**                                | Jedes Lied ist eine .cho-Datei. Unterordner sind frei wählbar, d. h. ohne Einfluss auf die Bibliothek |
+| -- **scripts/**                              | Werkzeuge zum Prüfen und Veröffentlichen                                                              |
+| -- **.github/workflows/**                    | Skripts, die auf GitHub ausgeführt werden zur Kontrolle des Formats und des Release                   |
 
-Alle Dateien im Detail: [DOCUMENTATION_deutsch_german.md → Aufbau des Repositorys](DOCUMENTATION_deutsch_german.md#2-aufbau-des-repositorys).
+Alle Dateien im Detail auf: <br>[DOCUMENTATION_deutsch_german.md → Aufbau des Repositorys](DOCUMENTATION_deutsch_german.md#2-aufbau-des-repositorys).
 
 <br>
 
@@ -87,3 +91,10 @@ Die Werkzeuge unter `scripts/` und das Menü `release-menu.py` (vgl. Kapitel [He
 ## Autor
 
 Pepe HB9EVT, https://github.com/pepe-hb9evt <br>mit Unterstützung durch die KI Claude von Anthropic (vgl. Kapitel [Vibe-Coding-Deklaration](#vibe-coding-deklaration))
+
+<br>
+
+## Ist dir dieses Tool einen Kaffee wert?
+
+Wenn dir diese Software gefällt und du sie wiederkehrend verwendest, würde sich der Autor über einen Batzen in seine Kaffeekasse sowie eine kurze Nachricht freuen:<br>
+https://buymeacoffee.com/pepe.hb9evt

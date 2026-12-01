@@ -42,17 +42,19 @@ python scripts/validate.py --strict --info .
 
 ## Folder structure
 
-```
-zangbundel.json        library metadata
-LICENSE                licence of the collection (CC0 1.0)
-releases.json          release index
-songs/                 one song per .cho file, subfolders free to choose
-scripts/               tools for checking and publishing
-.github/workflows/     automatic checks and releases on GitHub
-menu-with-tutorial-for-release-process.py, menu-for-release-process.bat, release-menu.py
-                       menus for checking, git steps and release
-README_deutsch_german.md, README.md, DOCUMENTATION_deutsch_german.md, DOCUMENTATION.md
-```
+| Folders and files                                    | Description                                       |
+| ---------------------------------------------------- | ------------------------------------------------- |
+| -- zangbundel.json                                   | library metadata                                  |
+| -- LICENSE                                           | licence of the collection (CC0 1.0)               |
+| -- releases.json                                     | release index                                     |
+| -- menu-with-tutorial-for-release-process.py         | menu for checking, git steps and release          |
+| -- menu-for-release-process.bat                      | menu for checking, git steps and release          |
+| -- release-menu.py                                   | menu for checking, git steps and release          |
+| -- README_deutsch_german.md, README.md               | short overview (German, English)                  |
+| -- DOCUMENTATION_deutsch_german.md, DOCUMENTATION.md | complete documentation (German, English)          |
+| -- **songs/**                                        | one song per .cho file, subfolders free to choose |
+| -- **scripts/**                                      | tools for checking and publishing                 |
+| -- **.github/workflows/**                            | automatic checks and releases on GitHub           |
 
 All files in detail: [DOCUMENTATION.md → Repository layout](DOCUMENTATION.md#2-repository-layout).
 
@@ -87,3 +89,10 @@ The tools under `scripts/` and the menu `release-menu.py` (see chapter [Origin o
 ## Author
 
 Pepe HB9EVT, https://github.com/pepe-hb9evt <br>with support from the AI Claude by Anthropic (see chapter [Vibe coding declaration](#vibe-coding-declaration))
+
+<br>
+
+## Is this tool worth a coffee to you?
+
+If you like this software and use it regularly, the author would be happy about a contribution to his coffee fund and a short message:<br>
+https://buymeacoffee.com/pepe.hb9evt
