@@ -10,28 +10,40 @@ Dies ist eine ausführliche Dokumentation der Liederbibliothek und ihrer Werkzeu
 
 <br>
 
-## 1. Aufbau des Repositorys
+## 1. Herkunft Scripts
+
+Konzept und Aufbau dieser Bibliothek sowie die Werkzeuge `scripts/validate.py` und `scripts/release.py` stammen aus [pe1mew/Zangbundel-bibliotheek](https://github.com/pe1mew/Zangbundel-bibliotheek) von Remko PE1MEW ([github.com/pe1mew](https://github.com/pe1mew)). Darauf aufbauend habe ich Menüs für den Release-Prozess entwickelt. Remko hat die Idee aufgenommen und mein Python-Menü in abgeänderter Form als `release-menu.py` in seinem Projekt veröffentlicht (eine Kopie davon liegt nun auch in diesem Repository, siehe Kapitel [6. Prüfen](#6-prüfen)). Dieses Zusammenspiel freut mich.
+
+<br>
+
+## 2. Aufbau des Repositorys
 
 ```
 zangbundel.json            Metadaten der Bibliothek: id, Name, Lizenz, Maintainer, Tag-Bezeichnungen
 LICENSE                    Lizenztext der Sammlung (CC0 1.0); die App zeigt ihn beim ersten Import
 songs/                     eine ChordPro-Datei (.cho) pro Lied
+songs/README.md            Beschreibung des Ordners songs/ (englisch)
 releases.json              Release-Index; wird beim ersten Release automatisch erzeugt
 scripts/validate.py        prüft die Bibliothek nach den Regeln des Formats
 scripts/release.py         baut, prüft und indexiert die Release-Archive (.zbl)
 scripts/LICENSE            Lizenz der Werkzeuge (Apache 2.0 mit Commons Clause)
+scripts/README.md          Beschreibung der Werkzeuge (englisch)
 menu-with-tutorial-for-release-process.py  Menü für Prüfen, Git-Schritte und Release (Python)
 menu-for-release-process.bat  Menü für die Werkzeuge unter Windows
+release-menu.py            Menü von Remko PE1MEW, abgeleitet von menu-with-tutorial-for-release-process.py (siehe Kapitel 1 und 6)
 .github/workflows/         Prüfung bei jedem Push; Release bei jedem Tag
 .gitignore                 Allow-List: nur ausdrücklich genannte Dateien kommen ins Repository
 .gitattributes             legt die Zeilenenden fest (LF), damit Prüfsummen überall gleich sind
 .editorconfig              Editor-Einstellungen passend zum Format (UTF-8, LF)
 CLAUDE.md                  Arbeitsregeln für Claude (nur lokal, nicht im Repository)
+CHANGELOG_deutsch_german.md  Änderungsprotokoll (nur lokal, nicht im Repository)
 ```
 
 Die App liest nur `zangbundel.json`, alle `.cho`-Dateien unter `songs/` und die Lizenzdatei. Die Unterordner unter `songs/` haben für die App keine Bedeutung; sie dienen nur der Übersicht.
 
-## 2. Liedformat
+<br>
+
+## 3. Liedformat
 
 Ein Lied ist eine `.cho`-Datei im ChordPro-Format nach der [Zangbundel-Formatspezifikation 1.1](https://github.com/pe1mew/Zangbundel/blob/main/design/song-format.md).
 
@@ -68,7 +80,9 @@ zweite Zeile der Strophe.
 {end_of_verse}
 ```
 
-## 3. Tags
+<br>
+
+## 4. Tags
 
 Tags ordnen die Lieder in der App. Jeder Tag, der in einem Lied vorkommt, braucht in `zangbundel.json` unter `tags` eine Bezeichnung auf Deutsch, Niederländisch und Englisch. Ohne Eintrag zeigt die App den Tag unverändert an.
 
@@ -80,7 +94,9 @@ Tags ordnen die Lieder in der App. Jeder Tag, der in einem Lied vorkommt, brauch
 | `weihnachten` | Weihnachten | Kerst | Christmas |
 | `kirchenlied` | Kirchenlied | Kerklied | Hymn |
 
-## 4. Urheberrecht
+<br>
+
+## 5. Urheberrecht
 
 In diese Bibliothek kommen nur **gemeinfreie** Lieder:
 
@@ -97,7 +113,9 @@ Zu beachten:
 
 Diese Hinweise sind keine Rechtsberatung.
 
-## 5. Prüfen
+<br>
+
+## 6. Prüfen
 
 `scripts/validate.py` prüft die ganze Bibliothek: `zangbundel.json`, jede Lieddatei und die Zeilenenden. Es braucht Python 3.8 oder neuer und keine weiteren Pakete.
 
@@ -106,6 +124,8 @@ python scripts/validate.py --strict --info .
 ```
 
 Jeder Befund erscheint als `Pfad:Zeile STUFE CODE Meldung`, danach pro Lied die Prüfsumme und eine Zusammenfassung. `--strict` lässt auch Warnungen scheitern, `--info` zeigt zusätzliche Hinweise. Vor jedem Commit muss die Prüfung ohne Fehler und ohne Warnungen durchlaufen. Auf GitHub läuft dieselbe Prüfung automatisch bei jedem Push.
+
+<br>
 
 ### Menü in Python
 
@@ -119,32 +139,35 @@ Voraussetzungen: Python 3.8 oder neuer und Git im PATH.
 
 Beim Start fragt das Menü nach der Sprache: `de` (Deutsch, Standard mit Enter) oder `en` (Englisch). Alle Dialoge erscheinen dann in dieser Sprache.
 
-| Punkt | Zweck | Git-Befehl |
+| Punkt | Zweck | Befehl |
 |---|---|---|
 | 1 | Erläuterungstexte (Tutorial) ein- bzw. ausblenden | – |
-| 2 | Bibliothek prüfen (`validate.py --strict --info`) | – |
+| 2 | Bibliothek prüfen | `python scripts/validate.py --strict --info .` |
 | 3 | Status: geänderte Dateien, Tags, Vergleich mit GitHub | nur Abfragen |
 | 4 | Änderungen vormerken | `git add -A` |
-| 5 | Commit erstellen (fragt nach der Nachricht) | `git commit -m "…"` |
-| 6 | Tag setzen (schlägt den nächsten freien Tag vor) | `git tag -a <Tag>` |
-| 7 | Test-Archiv aus dem letzten Commit bauen | – |
-| 8 | Release-Archiv aus einem Tag bauen | – |
-| 9 | Neuestes Archiv in `dist/` prüfen wie die App | – |
+| 5 | Commit erstellen (prüft vorher die Bibliothek, fragt nach der Nachricht) | `python scripts/validate.py --strict .`, dann `git commit -m "…"` |
+| 6 | Tag setzen (prüft vorher die Bibliothek, schlägt den nächsten freien Tag vor) | `python scripts/validate.py --strict .`, dann `git tag -a <Tag>` |
+| 7 | Test-Archiv aus dem letzten Commit bauen | `python scripts/release.py build --tag v0.0.0-test --allow-untagged --out dist` |
+| 8 | Release-Archiv aus einem Tag bauen | `python scripts/release.py build --tag <Tag> --out dist` |
+| 9 | Neuestes Archiv in `dist/` prüfen wie die App | `python scripts/release.py verify --strict <Archiv>` |
 | 10 | Commits zu GitHub pushen | `git push origin main` |
 | 11 | Tag zu GitHub pushen – startet das Release | `git push origin <Tag>` |
 | 12 | Nach dem grünen Haken unter «Actions»: Änderungen holen | `git pull origin main` |
 
 Ablauf für ein Release: 2 → 4 → 5 → 6 (→ 8 → 9) → 10 → 11 → grüner Haken auf GitHub → 12. Die Punkte 8 und 9 sind ein freiwilliger lokaler Test; das Release selbst baut GitHub.
 
-**Erläuterungstexte (Tutorial):** Beim Start sind sie ausgeblendet; Punkt 1 blendet sie für die laufende Sitzung ein oder wieder aus. Ohne Erläuterungen bleibt alles sichtbar, was für sicheres Arbeiten nötig ist: der Titel des Schritts, jeder ändernde Git-Befehl mit Bestätigung, Eingaben, Ergebnisse, Warnungen, Abbrüche, die Ausgaben der Werkzeuge und nach dem Tag-Push eine Kurzzeile mit dem Link zu «Actions». Ausgeblendet werden nur die Erklärtexte, die «Danach …»-Sätze, die Zeilen «Abfrage: …» und «Aufruf: …», Fortschrittsmeldungen und Hinweise auf den nächsten Schritt.
+**Erläuterungstexte (Tutorial):** Beim Start sind sie ausgeblendet; Punkt 1 blendet sie für die laufende Sitzung ein oder wieder aus. Ohne Erläuterungen bleibt alles sichtbar, was für sicheres Arbeiten nötig ist: der Titel des Schritts, jeder ändernde Git-Befehl und jeder Aufruf eines Skripts unter `scripts/` mit Bestätigung, Eingaben, Ergebnisse, Warnungen, Abbrüche, die Ausgaben der Werkzeuge und nach dem Tag-Push eine Kurzzeile mit dem Link zu «Actions». Ausgeblendet werden nur die Erklärtexte, die «Danach …»-Sätze, die Zeilen «Abfrage: …», Fortschrittsmeldungen und Hinweise auf den nächsten Schritt.
 
 **Regeln des Menüs:**
 
 - Jeder Menüpunkt führt höchstens einen Git-Befehl aus, der etwas verändert. Der Befehl wird vorher angezeigt und läuft erst nach Bestätigung mit `j`.
+- Ebenso wird jeder Aufruf von `scripts/validate.py` und `scripts/release.py` vorher angezeigt und erst nach Bestätigung ausgeführt. Im Hauptmenü stehen diese Befehle wie die Git-Befehle in eckigen Klammern. Wird die Prüfung vor Commit oder Tag abgelehnt, bricht der Schritt ab.
 - Reine Abfragen (`git status`, `git fetch`, `git rev-list`, `git ls-remote` …) laufen ohne Rückfrage, werden aber bei eingeblendeten Erläuterungen als «Abfrage» angezeigt.
 - Vor Punkt 5, 10 und 11 holt das Menü mit `git fetch` den Stand von GitHub und zählt mit `git rev-list --count HEAD..origin/main`, ob dort Commits liegen, die lokal fehlen. Ist das so, beendet es sich mit der Aufforderung, zuerst Punkt 12 (`git pull`) auszuführen.
 - Vor Commit und Tag wird die Bibliothek geprüft; bei Fehlern oder Warnungen geht es nicht weiter.
 - Punkt 11 pusht nur, wenn der Commit des Tags schon auf GitHub ist (sonst zuerst Punkt 10) und der Tag noch nicht dort liegt. Danach zeigt das Menü den Link zu «Actions» und den Hinweis auf den grünen Haken und Punkt 12.
+
+<br>
 
 ### Menü unter Windows
 
@@ -177,7 +200,30 @@ Nach dem Push zeigt das Menü einen Hinweis: unter «Actions» auf GitHub prüfe
 
 **Wichtig:** Punkt 3 und 4 bauen aus dem letzten Commit. Nicht committete Änderungen sind nicht im Archiv. Werden Optionen der Werkzeuge geändert, muss das Menü angepasst werden.
 
-## 6. Veröffentlichung auf GitHub
+<br>
+
+### Menü von Remko PE1MEW
+
+`release-menu.py` ist Remkos abgeänderte Fassung von `menu-with-tutorial-for-release-process.py` (siehe Kapitel [1. Herkunft Scripts](#1-herkunft-scripts)). Start wie beim Menü in Python:
+
+```
+python release-menu.py
+```
+
+Voraussetzungen: Python 3.8 oder neuer und Git im PATH. Beim Start fragt das Menü nach der Sprache: `nl` (Niederländisch, Standard mit Enter), `en` oder `de`.
+
+Unterschiede zum Menü in Python:
+
+- Vor dem Setzen eines Tags baut und prüft es den letzten Commit probehalber so, wie es der Release-Workflow auf GitHub tun wird.
+- `git pull` läuft nur als Fast-Forward.
+- Bei Fehlern bleibt das Fenster offen.
+- Punkt 4 merkt nur die Dateien der Bibliothek vor: `songs/`, `zangbundel.json`, `LICENSE`, `README.md` (sowie `setlists/`, `notation/`, `license.md` und `changelog.md`, die es in diesem Repository nicht gibt). Änderungen an anderen Dateien, z. B. an `README_deutsch_german.md`, den `DOCUMENTATION`-Dateien, den Menüs oder unter `scripts/`, müssen selbst mit `git add` vorgemerkt werden.
+
+`release-menu.py` steht unter Apache 2.0 mit Commons Clause (© Remko PE1MEW, siehe [scripts/LICENSE](scripts/LICENSE)).
+
+<br>
+
+## 7. Veröffentlichung auf GitHub
 
 1. Auf GitHub ein **öffentliches** Repository anlegen, z. B. `https://github.com/example-alpha/example-bravo`, ohne README, Lizenz oder `.gitignore`.
 2. Den Inhalt dieses Ordners hineinpushen.
@@ -188,7 +234,9 @@ Nach dem Push zeigt das Menü einen Hinweis: unter «Actions» auf GitHub prüfe
    ```
 4. Unter *Settings → Actions → General* prüfen, dass Workflows laufen dürfen. Der Release-Workflow braucht Schreibrechte; er fordert sie selbst über `permissions: contents: write` an.
 
-## 7. Releases
+<br>
+
+## 8. Releases
 
 Ein Release ist ein Git-Tag `v<Version>` im Kalenderformat `Jahr.Monat.Nummer`, z. B. `v2026.11.0`.
 
@@ -208,7 +256,9 @@ python scripts/release.py verify dist/pepe-deutsche-lieder-2026.11.0.zbl
 
 Gleiche Tags ergeben immer byteidentische Archive. Der Ordner `dist/` kommt nicht ins Repository.
 
-## 8. Bibliothek in der App verwenden
+<br>
+
+## 9. Bibliothek in der App verwenden
 
 - **Über den Release-Index:** in der App die URL von `releases.json` angeben, z. B. `https://raw.githubusercontent.com/example-alpha/example-bravo/main/releases.json`. Die App prüft damit auch auf Updates.
 - **Über eine Datei:** die `.zbl`-Datei auf das Leiter-Handy kopieren und mit «Aus Datei importieren» öffnen.
@@ -217,9 +267,11 @@ Die Sängerinnen und Sänger brauchen die Bibliothek nicht; das Leiter-Handy sch
 
 Die Bibliotheks-ID `pepe-deutsche-lieder` darf nicht geändert werden, sonst sieht die App eine neue Bibliothek.
 
-## 9. Vibe-Coding-Deklaration
+<br>
 
-Diese Software wurde mittels **Vibe Coding** erstellt: Als Autor habe ich die Anforderungen und die beabsichtigte Funktionalität spezifiziert und in mehreren Etappen ergänzt; die KI hat den Code jeweils entsprechend geschrieben und angepasst. Auch die Projektdokumentation (README usw.) wurde KI-unterstützt verfasst.
+## 10. Vibe-Coding-Deklaration
+
+Die von mir erstellte Software (vgl. Kapitel [1. Herkunft Scripts](#1-herkunft-scripts)) wurde mittels **Vibe Coding** erstellt: Als Autor habe ich die Anforderungen und die beabsichtigte Funktionalität spezifiziert und in mehreren Etappen ergänzt; die KI hat den Code jeweils entsprechend geschrieben und angepasst. Auch die Projektdokumentation (README usw.) wurde KI-unterstützt verfasst.
 
 Das Ergebnis habe ich bezüglich Funktionalität eingehend geprüft. Die Tests beschränkten sich auf das von aussen beobachtbare Verhalten (**Black-Box-Tests**).
 
@@ -227,18 +279,22 @@ Den Python-Code selbst habe ich weder gelesen noch bezüglich Qualität oder Sic
 
 Die Nutzung erfolgt auf eigenes Risiko (siehe auch die [Lizenz](LICENSE)). Wer den Code prüft und dabei Fehler oder Schwachstellen findet, ist herzlich eingeladen, ein [Issue auf GitHub](https://github.com/pepe-hb9evt/Zangbundel-bibliotheek-van-Pepe/issues) zu eröffnen.
 
-## 10. Lizenzen
+<br>
+
+## 11. Lizenzen
 
 | Teil | Lizenz |
 |---|---|
 | Lieder | Public Domain; im Lied mit `{meta: license public-domain}` gekennzeichnet |
 | Sammlung (Auswahl, Abschriften, Metadaten, Dokumentation) | CC0 1.0, siehe [LICENSE](LICENSE) |
-| Menüs im Hauptordner (`menu-with-tutorial-for-release-process.py`, `menu-for-release-process.bat`) | CC0 1.0, siehe [LICENSE](LICENSE) |
-| Werkzeuge unter `scripts/` | Apache 2.0 mit Commons Clause, © Remko Welling, PE1MEW, siehe [scripts/LICENSE](scripts/LICENSE) |
+| Meine Menüs im Hauptordner (`menu-with-tutorial-for-release-process.py`, `menu-for-release-process.bat`) | CC0 1.0, siehe [LICENSE](LICENSE) |
+| Werkzeuge unter `scripts/` | Apache 2.0 mit Commons Clause, © Remko PE1MEW, siehe [scripts/LICENSE](scripts/LICENSE) |
+| Menü `release-menu.py` im Hauptordner | Apache 2.0 mit Commons Clause, © Remko PE1MEW, siehe [scripts/LICENSE](scripts/LICENSE) |
 
-Die Werkzeuge dürfen genutzt, geändert und weitergegeben, aber nicht verkauft werden. `scripts/LICENSE` muss unverändert bleiben.
+Die Werkzeuge und `release-menu.py` dürfen genutzt, geändert und weitergegeben, aber nicht verkauft werden. `scripts/LICENSE` muss unverändert bleiben.
 
-## 11. Autor
+<br>
 
-Pepe HB9EVT, https://github.com/pepe-hb9evt
-mit Unterstützung durch die KI Claude von Anthropic (vgl. Kapitel [Vibe-Coding-Deklaration](#9-vibe-coding-deklaration))
+## 12. Autor
+
+Pepe HB9EVT, https://github.com/pepe-hb9evt mit Unterstützung durch die KI Claude von Anthropic (vgl. Kapitel [Vibe-Coding-Deklaration](#10-vibe-coding-deklaration))
